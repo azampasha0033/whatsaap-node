@@ -20,6 +20,8 @@ import { jwtAuth } from './middleware/jwtAuth.js';
 import subscribeRoutes  from './routes/subscribe.js';
 import subscriptionsStatusRoute from './routes/subscriptionsStatus.js';
 import { requireActivePlanForClient } from './middleware/requireActivePlanForClient.js';
+import getApiKeyRoute from './routes/getApiKey.js';
+
 
 
 // import usersList from './routes/users-list.js';
@@ -46,6 +48,7 @@ app.use(express.json());
 app.use('/api', subscribeRoutes);
 app.use('/subscriptions', subscriptionsStatusRoute);
 app.use('/auth', authRoute);
+app.use(getApiKeyRoute);
 // API routes
 app.use('/qr', qrRoute);
 app.use('/send-message', requireActivePlanForClient, sendMessageRoute);
@@ -110,7 +113,7 @@ app.get('/messages/:clientId/:chatId', async (req, res) => {
     rawMessages.sort((a, b) => {
       const ta = a.timestamp || 0; // seconds since epoch
       const tb = b.timestamp || 0;
-      return order === 'asc' ? (ta - tb) : (tb - ta);
+      return order === 'desc' ? (ta - tb) : (tb - ta);
     });
 
     // Process each message and handle media types
